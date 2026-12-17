@@ -11,6 +11,14 @@ export const logger = pino({
 
   timestamp: pino.stdTimeFunctions.isoTime,
 
+  // Pino only expands errors logged as `err` by default; we log them as `error`
+  serializers: {
+    error: pino.stdSerializers.err,
+  },
+
+  // JSON parse errors carry the raw request body, which can contain passwords
+  redact: ["error.body"],
+
   ...(isDevelopment && {
     transport: {
       target: "pino-pretty",

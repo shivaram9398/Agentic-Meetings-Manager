@@ -4,17 +4,7 @@ import jwt from "jsonwebtoken";
 import { Prisma } from "../generated/prisma/client";
 import { AppError } from "../utils/app-error";
 import { UserRepository, type User } from "../repositories/user.repository";
-
-interface RegisterInput {
-  name: string;
-  email: string;
-  password: string;
-}
-
-interface LoginInput {
-  email: string;
-  password: string;
-}
+import type { LoginInput, RegisterInput } from "../validators/auth.validator";
 
 export class AuthService {
   constructor(private readonly userRepository: UserRepository) {}

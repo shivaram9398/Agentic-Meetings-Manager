@@ -1,5 +1,6 @@
 import "./config/env";
 import express from "express";
+import helmet from "helmet";
 // import { connectRedis, redisClient } from "./config/redis";
 import { connectDatabase, disconnectDatabase } from "./config/database";
 import { logger } from "./config/logger";
@@ -11,6 +12,11 @@ import { corsMiddleware } from "./middlewares/cors.middleware";
 
 const app = express();
 
+// Number of reverse proxies in front of the app. Must match the deployment:
+// too low and all users share one rate limit, too high and clients can fake IPs.
+app.set("trust proxy", Number(process.env.TRUST_PROXY_HOPS) || 0);
+
+app.use(helmet());
 app.use(express.json());
 app.use(requestIdMiddleware);
 app.use(corsMiddleware);
