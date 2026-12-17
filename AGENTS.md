@@ -194,6 +194,37 @@ Before considering implementation complete, verify:
 - Are tests included?
 - Are there unnecessary abstractions or dependencies?
 
+## 14. Feature Implementation Workflow
+
+Implement the requested backend feature following the project's existing architecture and the Backend Engineering Master Prompt.
+
+Before coding:
+
+1. Analyze the existing implementation.
+2. Identify affected modules, database tables and APIs.
+3. Determine the appropriate design pattern and LLD.
+4. Identify performance bottlenecks and security risks.
+
+During implementation:
+
+1. Write clean, modular TypeScript code.
+2. Follow SOLID, DRY and KISS where appropriate.
+3. Optimize database operations and API response time.
+4. Implement validation, error handling and logging.
+5. Consider concurrency, transactions and edge cases.
+6. Avoid unnecessary abstractions and dependencies.
+
+After implementation:
+
+1. Review the complete code.
+2. Add relevant unit and integration tests.
+3. Check for security and performance issues.
+4. Explain the folder structure and execution flow.
+5. Explain important design patterns used and why.
+6. List any remaining limitations or potential bottlenecks.
+
+Do not modify unrelated files. Do not assume existing functionality without inspecting the code.
+
 ## FINAL INSTRUCTION
 
 Think like a senior engineer before writing code.
